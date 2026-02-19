@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEi University | Student Enrollment Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root">
+        <header>
+            <h2>ADEi University Digital Registrar</h2>
+            <h3>Student Registration Form</h3>
+        </header>
+
+        <form id="enrollmentForm">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <div class="grid-layout col-4">
+                    <div class="field"><label>First Name</label><input type="text" required></div>
+                    <div class="field"><label>Middle Name</label><input type="text"></div>
+                    <div class="field"><label>Last Name</label><input type="text" required></div>
+                    <div class="field"><label>Suffix</label><input type="text" placeholder="e.g. Jr."></div>
+                </div>
+                <div class="grid-layout col-3">
+                    <div class="field">
+                        <label>Date of Birth</label>
+                        <input type="date" onkeydown="return false" required>
+                    </div>
+                    <div class="field">
+                        <label>Gender</label>
+                        <select required>
+                            <option value="">Select...</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Nationality</label>
+                        <select required>
+                            <option>Filipino</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Contact Details Section</legend>
+                <div class="grid-layout col-3">
+                    <div class="field"><label>Email Address</label><input type="email" required></div>
+                    <div class="field"><label>Mobile Number</label><input type="tel" required></div>
+                    <div class="field"><label>Landline</label><input type="tel"  required></div>
+                    </div>
+                <div class="grid-layout col">
+                    <div class="field"><label>Address</label><input type="text" placeholder="Street, Barangay, City, Province, Zip Code" required></div>
+            </fieldset>
+            <fieldset>
+                <legend>Academic History Section</legend>
+                <div class="grid-layout col-2">
+                     <div class="field"><label>Grade School Name</label><input type="text" required></div>
+                     <div class="field"><label>Year Graduated</label><input type="text" required></div>
+                </div>
+                <div class="field"><label>Grade School Address </label><input type="text" required></div>
+                <div><br><br></div>
+                <div class="grid-layout col-2">
+                     <div class="field"><label>Year Graduate</label><input type="text" required></div>
+                     <div class="field"><label>Year Graduated</label><input type="text" required></div>
+                </div>
+                <div class="field"><label>Junior High School Address</label><input type="text" required></div>
+                <div><br><br></div>
+                <div class="grid-layout col-3">
+                     <div class="field"><label>Senior High School Name</label><input type="text" required></div>
+                     <div class="field"><label>Year Graduated</label><input type="text" required></div>
+                     <div class="field"><label>Grade Average</label><input type="text" required></div>
+                </div>
+                <div class="field"><label>Senior High School Address</label><input type="text" required></div>
+            </fieldset>
+            <fieldset>
+                <legend>Enrollment Choices</legend>
+                <div class="radio-container">
+                    <label>Academic Level:</label>
+                    <input type="radio" name="level" value="Undergraduate" onclick="updateDeptOptions()" required> Undergraduate
+                    <input type="radio" name="level" value="Graduate" onclick="updateDeptOptions()"> Graduate
+                </div>
+                <br>
+                <div class="grid-layout col">
+                    <div class="field">
+                        <label>Campus</label>
+                        <div class="radio-options">
+                            <input type="radio" name="campus" value="Manila" required> Manila
+                            <input type="radio" name="campus" value="QC"> Quezon City
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>College Department</label>
+                        <select id="deptDropdown" onchange="updateProgramOptions()" required disabled>
+                            <option value="">-- Select Level First --</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Degree Program</label>
+                        <select id="programDropdown" required disabled>
+                            <option value="">-- Select Department First --</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset> 
+
+            <button type="submit" class="submit-btn">Submit Registration</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
