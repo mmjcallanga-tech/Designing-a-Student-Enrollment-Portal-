@@ -84,3 +84,8 @@ function updateProgramOptions() {
         programDropdown.appendChild(option);
     });
 }
+const btn = document.getElementById('sbmtBtn');
+
+btn.addEventListener('click', function() {
+    alert("Registration Successful!");
+});

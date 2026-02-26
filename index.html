@@ -37,20 +37,37 @@
                         </select>
                     </div>
                     <div class="field">
-                        <label>Nationality</label>
-                        <select required>
-                            <option>Filipino</option>
-                            <option>Other</option>
-                        </select>
+                    <label>Nationality</label>
+                    <select id="nationalitySelect" required onchange="toggleOtherField()">
+                        <option value="Filipino">Filipino</option>
+                        <option value="Other">Other</option>
+                    </select>
                     </div>
+
+                    <div id="otherNationalityContainer" style="display: none; margin-top: 10px;">
+                        <label>Please specify:</label>
+                        <input type="text" id="otherNationality" name="otherNationality">
+                    </div>
+
+            <script>
+                function toggleOtherField() {
+                    const select = document.getElementById('nationalitySelect');
+                    const otherContainer = document.getElementById('otherNationalityContainer');
+                if (select.value === 'Other') {
+                    otherContainer.style.display = 'block';
+                } else {
+                    otherContainer.style.display = 'none';
+                }
+}
+</script>
                 </div>
             </fieldset>
             <fieldset>
                 <legend>Contact Details Section</legend>
                 <div class="grid-layout col-3">
                     <div class="field"><label>Email Address</label><input type="email" required></div>
-                    <div class="field"><label>Mobile Number</label><input type="tel" required></div>
-                    <div class="field"><label>Landline</label><input type="tel"  required></div>
+                    <div class="field"><label>Mobile Number</label><input type="tel" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="11" required></div>
+                    <div class="field"><label>Landline</label><input type="tel" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="8" required></div>
                     </div>
                 <div class="grid-layout col">
                     <div class="field"><label>Address</label><input type="text" placeholder="Street, Barangay, City, Province, Zip Code" required></div>
@@ -72,7 +89,7 @@
                 <div class="grid-layout col-3">
                      <div class="field"><label>Senior High School Name</label><input type="text" required></div>
                      <div class="field"><label>Year Graduated</label><input type="text" required></div>
-                     <div class="field"><label>Grade Average</label><input type="text" required></div>
+                     <div class="field"><label>Grade Average</label><input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required></div>
                 </div>
                 <div class="field"><label>Senior High School Address</label><input type="text" required></div>
             </fieldset>
@@ -109,7 +126,7 @@
                 </div>
             </fieldset> 
 
-            <button type="submit" class="submit-btn">Submit Registration</button>
+            <button type="submit" id="sbmtBtn" class="submit-btn">Submit Registration</button>
         </form>
     </div>
     <script src="script.js"></script>
